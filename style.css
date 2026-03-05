@@ -1,0 +1,92 @@
+:root {
+    --primary: #4a90e2;
+    --success: #2ecc71;
+    --bg: #f4f7f9;
+    --text: #333;
+    --card-bg: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    background: var(--primary);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.summary-card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Progress Bar */
+.progress-bar-container {
+    background: #e0e0e0;
+    height: 12px;
+    border-radius: 10px;
+    margin: 1rem 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--success);
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+/* Activity Items */
+.activity-card {
+    background: var(--card-bg);
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid #ccc;
+    transition: transform 0.2s;
+}
+
+.activity-card.completed {
+    border-left-color: var(--success);
+}
+
+.activity-info h4 { margin: 0; }
+.activity-info p { margin: 5px 0 0; font-size: 0.9rem; color: #666; }
+
+.status-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-pending { background: #eee; color: #666; }
+.btn-completed { background: var(--success); color: white; }
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .activity-card { flex-direction: column; align-items: flex-start; }
+    .status-btn { margin-top: 1rem; width: 100%; }
+}
